@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Math Games</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --accent: #38bdf8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Grid Setup */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Card Styling */
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-color: var(--accent);
+        }
+
+        .thumb {
+            width: 100%;
+            height: 160px;
+            background: #000;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 15px;
+        }
+
+        .info h3 {
+            margin: 0 0 8px 0;
+            color: var(--accent);
+        }
+
+        .info p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Modal / Frame Styling */
+        #frame-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            flex-direction: column;
+        }
+
+        .frame-header {
+            background: #000;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        iframe {
+            flex-grow: 1;
+            border: none;
+            background: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Homework 1</h1>
+        <p>Your educational resource hub.</p>
+    </header>
+
+    <div class="game-grid" id="grid">
+        </div>
+
+    <div id="frame-container">
+        <div class="frame-header">
+            <span id="frame-title">Game Title</span>
+            <button class="close-btn" onclick="closeGame()">X Close</button>
+        </div>
+        <iframe id="game-iframe" src=""></iframe>
+    </div>
+
+    <footer>
+        <p>Warning: Homework does not recommend using it during learning time, use at your own risk.</p>
+    </footer>
+
+    <script>
+        // ADD NEW GAMES HERE
+        const games = [
+            {
+                title: "2048",
+                bio: "Join the numbers and get to the 2048 tile!",
+                thumb: "https://images.unsplash.com/photo-1614332287897-cdc485fa562d?w=400",
+                url: "https://play2048.co/"
+            },
+            {
+                title: "Geometry Dash Level Editor",
+                bio: "Make Custom GD Levels Online!",
+                thumb: "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?w=400",
+                url: "https://scratch.mit.edu/projects/1159165838"
+            },
+            {
+                title: "Paper.io 2",
+                bio: "Capture as much territory as possible.",
+                thumb: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400",
+                url: "https://paper-io.com/"
+            }
+        ];
+
+        const grid = document.getElementById('grid');
+        const container = document.getElementById('frame-container');
+        const iframe = document.getElementById('game-iframe');
+        const frameTitle = document.getElementById('frame-title');
+
+        function init() {
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <img src="${game.thumb}" class="thumb" alt="${game.title}">
+                    <div class="info">
+                        <h3>${game.title}</h3>
+                        <p>${game.bio}</p>
+                    </div>
+                `;
+                card.onclick = () => openGame(game);
+                grid.appendChild(card);
+            });
+        }
+
+        function openGame(game) {
+            frameTitle.innerText = game.title;
+            iframe.src = game.url;
+            container.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGame() {
+            container.style.display = 'none';
+            iframe.src = ''; // Stops the game sound/processing
+            document.body.style.overflow = 'auto';
+        }
+
+        init();
+    </script>
+</body>
+</html>
